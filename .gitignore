@@ -1,0 +1,18 @@
+# Real config with your actual keys/passwords — NEVER commit this
+config.yaml
+
+# Runtime state and logs (generated locally, contain email addresses/content)
+warmup_state.json
+sends_log.jsonl
+events_log.jsonl
+engagement_log.jsonl
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store

@@ -1,0 +1,75 @@
+# ── Resend / domain settings ─────────────────────────────────
+resend_api_key: "re_your_api_key_here" # set via env var RESEND_API_KEY instead in prod
+from_name: "Sraj from AgriDoot"
+from_address: "sraj@yourdomain.com" # must be a verified domain in Resend
+
+# ── Warmup ramp schedule ─────────────────────────────────────
+# day_number -> emails to send that day. Extend/shrink as you like.
+# Rule of thumb: start tiny, roughly double every 3-4 days, plateau at target.
+ramp_schedule:
+  1: 5
+  2: 5
+  3: 8
+  4: 8
+  5: 12
+  6: 15
+  7: 15
+  8: 20
+  9: 25
+  10: 25
+  11: 30
+  12: 35
+  13: 40
+  14: 40
+  15: 50
+  18: 60
+  21: 75
+  25: 100
+  30: 150
+# after the last defined day, sends stay at the last value (plateau)
+
+# ── Sending window (local time, 24h) ─────────────────────────
+send_window_start: "09:00"
+send_window_end: "18:00"
+
+# ── Safety thresholds — pause warmup automatically if breached ─
+max_bounce_rate_pct: 5.0
+max_complaint_rate_pct: 0.3
+lookback_days_for_rate_check: 3
+
+# ── Seed inbox list ───────────────────────────────────────────
+# Use a real mix: a few Gmail, Outlook/Hotmail, Yahoo addresses you control
+# (or a reputable warmup pool service). These should actually open/reply —
+# see README for the IMAP auto-engagement note.
+seed_accounts:
+  - seed1@gmail.com
+  - seed2@gmail.com
+  - seed3@gmail.com
+
+state_file: "warmup_state.json"
+sends_log_file: "sends_log.jsonl"
+events_log_file: "events_log.jsonl"
+engagement_log_file: "engagement_log.jsonl"
+
+# ── Gmail seed inboxes for auto-open / auto-reply engagement ──
+# Each needs 2-Step Verification ON and an App Password generated
+# at https://myaccount.google.com/apppasswords (NOT your normal password).
+# Also confirm IMAP is enabled: Gmail Settings -> Forwarding and POP/IMAP.
+gmail_seed_accounts:
+  - email: "seed1@gmail.com"
+    app_password: "your16charapppassword"
+  - email: "seed2@gmail.com"
+    app_password: "your16charapppassword"
+  - email: "seed3@gmail.com"
+    app_password: "your16charapppassword"
+
+# Only treat/open/reply to mail from your own warmup sender
+engagement_from_filter: "yourdomain.com"
+
+# Probability (0-1) that an opened warmup email also gets a reply
+reply_probability: 0.35
+
+# Random delay range (minutes) before "opening" a new warmup email —
+# instant opens look bot-like; humans check inboxes on a lag.
+open_delay_min_minutes: 5
+open_delay_max_minutes: 180
